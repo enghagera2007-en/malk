@@ -2307,3 +2307,45 @@ section {
     from { opacity: 0; }
     to { opacity: 1; }
 }
+/* TIMELINE ANIMATIONS */
+
+.timeline-item {
+    opacity: 0;
+    animation: memoryAppear 0.9s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.2s; }
+.timeline-item:nth-child(2) { animation-delay: 0.4s; }
+.timeline-item:nth-child(3) { animation-delay: 0.6s; }
+.timeline-item:nth-child(4) { animation-delay: 0.8s; }
+.timeline-item:nth-child(5) { animation-delay: 1s; }
+.timeline-item:nth-child(6) { animation-delay: 1.2s; }
+.timeline-item:nth-child(7) { animation-delay: 1.4s; }
+
+@keyframes memoryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.timeline-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.25);
+}
+
+.timeline-open {
+    transition: transform 0.3s ease;
+}
+
+.timeline-open:hover {
+    transform: scale(1.08);
+}
