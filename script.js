@@ -915,3 +915,35 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+// TIMELINE MEMORY POPUPS
+
+document.addEventListener("DOMContentLoaded", function () {
+    const timelineButtons = document.querySelectorAll(".timeline-open");
+    const timelinePopup = document.getElementById("timelinePopup");
+    const popupTitle = document.getElementById("timelinePopupTitle");
+    const popupMessage = document.getElementById("timelinePopupMessage");
+    const closeButton = document.getElementById("closeTimelinePopup");
+
+    timelineButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            popupTitle.textContent = button.dataset.title;
+            popupMessage.textContent = button.dataset.message;
+
+            timelinePopup.classList.add("active");
+        });
+    });
+
+    if (closeButton) {
+        closeButton.addEventListener("click", function () {
+            timelinePopup.classList.remove("active");
+        });
+    }
+
+    if (timelinePopup) {
+        timelinePopup.addEventListener("click", function (event) {
+            if (event.target === timelinePopup) {
+                timelinePopup.classList.remove("active");
+            }
+        });
+    }
+});
